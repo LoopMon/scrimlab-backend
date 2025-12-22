@@ -1,0 +1,47 @@
+@startuml ScrimLab
+
+object Usuario {
+    nome
+    email
+    senha
+}
+
+object Time {
+    nome
+    imagem
+    pais
+    jogadores : [Jogador]
+}
+
+object Jogador {
+    nome
+    imagem
+}
+
+object Partida {
+    idUsuarioCriador
+    mapa
+    data
+    score
+    times : [TimeEmPartida]
+}
+
+object TimeEmPartida {
+    idTime
+    estatisticas : [EstatisticaJogador]
+}
+
+object EstatisticaJogador {
+    idJogador
+    abates
+    mortes
+    assistencias
+}
+
+Usuario "1" -- "0..*" Partida : cria
+Partida "1" -- "2" TimeEmPartida : envolve
+TimeEmPartida "1" -- "1" Time : refere-se
+TimeEmPartida "1" -- "5" EstatisticaJogador : contém
+Time "1" -- "5" Jogador : possui
+
+@enduml
