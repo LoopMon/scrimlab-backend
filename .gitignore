@@ -1,6 +1,6 @@
 node_modules/
 rest-client/
-data/db/
+data/
 .env
 iniciar-mongod.bat
 package-lock.json
