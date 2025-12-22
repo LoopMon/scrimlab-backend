@@ -8,13 +8,13 @@ router.get("/", async (req, res) => {
   try {
     const jogadores = await Jogador.find({})
     res.status(200).json({
-      mensagemSucesso: "Jogadores recuperados com sucesso",
-      jogadores: jogadores,
+      message: "Jogadores recuperados com sucesso",
+      data: jogadores,
     })
   } catch (err) {
     res.status(500).json({
-      mensagemErro: "Erro ao buscar os jogadores",
-      erro: err,
+      message: "Erro ao buscar os jogadores",
+      error: err,
     })
   }
 })
@@ -29,13 +29,13 @@ router.post("/", async (req, res) => {
   try {
     const jogadorSalvo = await novoJogador.save()
     res.status(201).json({
-      mensagemSucesso: "Jogador criado com sucesso",
-      jogador: jogadorSalvo,
+      message: "Jogador criado com sucesso",
+      data: jogadorSalvo,
     })
   } catch (err) {
     res.status(500).json({
-      mensagemErro: "Erro ao salvar o jogador",
-      erro: err,
+      message: "Erro ao salvar o jogador",
+      error: err,
     })
   }
 })

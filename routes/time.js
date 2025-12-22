@@ -8,13 +8,13 @@ router.get("/", async (req, res) => {
   try {
     const times = await Time.find({}).populate("jogadores")
     res.status(200).json({
-      mensagemSucesso: "Times recuperados com sucesso",
-      times: times,
+      message: "Times recuperados com sucesso",
+      data: times,
     })
   } catch (err) {
     res.status(500).json({
-      mensagemErro: "Erro ao buscar os times",
-      erro: err,
+      message: "Erro ao buscar os times",
+      error: err,
     })
   }
 })
@@ -26,17 +26,17 @@ router.get("/:id", async (req, res) => {
     const time = await Time.findById(timeId).populate("jogadores")
 
     if (!time) {
-      return res.status(404).json({ mensagemErro: "Time não encontrado" })
+      return res.status(404).json({ message: "Time não encontrado" })
     }
 
     res.status(200).json({
-      mensagemSucesso: "Time recuperado com sucesso",
-      time: time,
+      message: "Time recuperado com sucesso",
+      data: time,
     })
   } catch (err) {
     res.status(500).json({
-      mensagemErro: "Erro ao buscar o time",
-      erro: err,
+      message: "Erro ao buscar o time",
+      error: err,
     })
   }
 })
@@ -53,13 +53,13 @@ router.post("/", async (req, res) => {
   try {
     const timeSalvo = await novoTime.save()
     res.status(201).json({
-      mensagemSucesso: "Time criado com sucesso",
-      time: timeSalvo,
+      message: "Time criado com sucesso",
+      data: timeSalvo,
     })
   } catch (err) {
     res.status(500).json({
-      mensagemErro: "Erro ao salvar o time",
-      erro: err,
+      message: "Erro ao salvar o time",
+      error: err,
     })
   }
 })
