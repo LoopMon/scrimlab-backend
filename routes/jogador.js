@@ -1,7 +1,7 @@
-const express = require("express")
-const router = express.Router()
+import express from "express"
+import Jogador from "../models/jogadores.js"
 
-const Jogador = require("../models/jogadores")
+const router = express.Router()
 
 // GET - Buscar todos os jogadores
 router.get("/", async (req, res) => {
@@ -40,47 +40,4 @@ router.post("/", async (req, res) => {
   }
 })
 
-/* DELETE - Deletar um jogador pelo ID
-router.delete("/:id", async (req, res) => {
-  try {
-    const jogadorDeletado = await Jogador.findByIdAndDelete(req.params.id);
-    if (!jogadorDeletado) {
-      return res.status(404).json({ mensagemErro: "Jogador não encontrado" });
-    }
-    res.status(200).json({
-      mensagemSucesso: `Jogador ${req.params.id} deletado com sucesso`,
-    });
-  } catch (err) {
-    res.status(500).json({
-      mensagemErro: "Erro ao deletar o jogador",
-      erro: err,
-    });
-  }
-});
-*/
-
-/* PATCH - Atualizar um jogador pelo ID
-router.patch("/:id", async (req, res) => {
-  try {
-    const jogadorAtualizado = await Jogador.findByIdAndUpdate(
-      req.params.id,
-      { $set: { nome: req.body.nome, imagem: req.body.imagem } },
-      { new: true }
-    );
-    if (!jogadorAtualizado) {
-      return res.status(404).json({ mensagemErro: "Jogador não encontrado" });
-    }
-    res.status(200).json({
-      mensagemSucesso: `Jogador ${req.params.id} atualizado com sucesso`,
-      jogador: jogadorAtualizado,
-    });
-  } catch (err) {
-    res.status(500).json({
-      mensagemErro: "Erro ao atualizar o jogador",
-      erro: err,
-    });
-  }
-});
-*/
-
-module.exports = router
+export default router

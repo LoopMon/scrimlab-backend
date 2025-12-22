@@ -1,7 +1,7 @@
-const express = require("express")
-const router = express.Router()
+import express from "express"
+import Time from "../models/times.js"
 
-const Time = require("../models/times")
+const router = express.Router()
 
 // GET - Buscar todos os times
 router.get("/", async (req, res) => {
@@ -45,9 +45,9 @@ router.get("/:id", async (req, res) => {
 router.post("/", async (req, res) => {
   const novoTime = new Time({
     nome: req.body.nome,
-    logo: req.body.logo,
+    imagem: req.body.imagem,
     pais: req.body.pais,
-    jogadores: req.body.jogadores, // array de IDs dos jogadores
+    jogadores: req.body.jogadores,
   })
 
   try {
@@ -64,35 +64,4 @@ router.post("/", async (req, res) => {
   }
 })
 
-/* PATCH - Atualizar um time pelo ID
-router.patch("/:id", async (req, res) => {
-  try {
-    const timeAtualizado = await Time.findByIdAndUpdate(
-      req.params.id,
-      {
-        $set: {
-          nome: req.body.nome,
-          logo: req.body.logo,
-          pais: req.body.pais,
-          jogadores: req.body.jogadores, // atualiza o array de IDs dos jogadores
-        },
-      },
-      { new: true }
-    ).populate("jogadores");
-    if (!timeAtualizado) {
-      return res.status(404).json({ mensagemErro: "Time não encontrado" });
-    }
-    res.status(200).json({
-      mensagemSucesso: `Time ${req.params.id} atualizado com sucesso`,
-      time: timeAtualizado,
-    });
-  } catch (err) {
-    res.status(500).json({
-      mensagemErro: "Erro ao atualizar o time",
-      erro: err,
-    });
-  }
-});
-*/
-
-module.exports = router
+export default router

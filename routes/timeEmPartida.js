@@ -1,7 +1,7 @@
-const express = require("express")
-const router = express.Router()
+import express from "express"
+import TimeEmPartida from "../models/timesEmPartidas.js"
 
-const TimeEmPartida = require("../models/timesEmPartidas")
+const router = express.Router()
 
 // GET - Buscar todos os times em partidas
 router.get("/", async (req, res) => {
@@ -36,7 +36,7 @@ router.get("/:id", async (req, res) => {
       .populate({
         path: "idTime",
         populate: {
-          path: "jogadores", // Popula os jogadores dentro do idTime
+          path: "jogadores",
           model: "Jogador",
         },
       })
@@ -117,4 +117,4 @@ router.patch("/:id", async (req, res) => {
   }
 })
 
-module.exports = router
+export default router
