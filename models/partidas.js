@@ -1,12 +1,26 @@
-const mongoose = require("mongoose")
+import mongoose from "mongoose"
+
 const Schema = mongoose.Schema
 
 const schema = new Schema({
-  nomeMapa: { type: String, required: true },
-  imgMapa: { type: String, required: true },
-  data: { type: Date },
+  idUsuarioCriador: {
+    type: Schema.Types.ObjectId,
+    ref: "Usuario",
+    required: true,
+  },
+  mapa: { type: String, required: true },
+  data: { type: Date, default: Date.now },
   score: { type: String },
-  idUsuario: { type: Schema.Types.ObjectId, ref: "Usuario", required: true },
+  times: [
+    {
+      type: Schema.Types.ObjectId,
+      ref: "TimeEmPartida",
+      validate: [
+        (val) => val.length === 2,
+        "A partida deve conter exatamente 2 times",
+      ],
+    },
+  ],
 })
 
-module.exports = mongoose.model("Partida", schema)
+export default mongoose.model("Partida", schema)

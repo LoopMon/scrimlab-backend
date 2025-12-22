@@ -1,16 +1,17 @@
-const mongoose = require("mongoose")
+import mongoose from "mongoose"
+
 const Schema = mongoose.Schema
 
-const schema = new Schema({
-  idPartida: { type: Schema.Types.ObjectId, ref: "Partida", required: true },
-  idTime: { type: Schema.Types.ObjectId, ref: "Time", required: true },
-  estatisticaJogador: [
-    {
-      abates: { type: Number, required: true },
-      mortes: { type: Number, required: true },
-      assistencias: { type: Number, required: true },
-    },
-  ],
+const EstatisticaJogadorSchema = new Schema({
+  idJogador: { type: Schema.Types.ObjectId, ref: "Jogador", required: true },
+  abates: { type: Number, default: 0 },
+  mortes: { type: Number, default: 0 },
+  assistencias: { type: Number, default: 0 },
 })
 
-module.exports = mongoose.model("TimeEmPartida", schema)
+const schema = new Schema({
+  idTime: { type: Schema.Types.ObjectId, ref: "Time", required: true },
+  estatisticas: [EstatisticaJogadorSchema],
+})
+
+export default mongoose.model("TimeEmPartida", schema)

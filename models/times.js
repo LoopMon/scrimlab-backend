@@ -1,11 +1,22 @@
-const mongoose = require("mongoose")
+import mongoose from "mongoose"
+
 const Schema = mongoose.Schema
+
+function arrayLimit(val) {
+  return val.length <= 5
+}
 
 const schema = new Schema({
   nome: { type: String, required: true },
-  logo: { type: String, required: true },
-  pais: { type: String, required: true },
-  jogadores: [{ type: Schema.Types.ObjectId, ref: "Jogador" }],
+  imagem: { type: String, required: true },
+  pais: { type: String },
+  jogadores: [
+    {
+      type: Schema.Types.ObjectId,
+      ref: "Jogador",
+      validate: [arrayLimit, "{PATH} excede o número máximo de 5 jogadores"],
+    },
+  ],
 })
 
-module.exports = mongoose.model("Time", schema)
+export default mongoose.model("Time", schema)
