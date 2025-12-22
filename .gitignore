@@ -1,8 +1,6 @@
 node_modules/
-
-package-lock.json
-
-data/
-
-client.http
+rest-client/
+data/db/
 .env
+iniciar-mongod.bat
+package-lock.json
