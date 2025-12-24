@@ -11,7 +11,6 @@ import appRoutes from "./routes/app.js"
 import usuarioRoutes from "./routes/usuario.js"
 import partidaRoutes from "./routes/partida.js"
 import jogadorRoutes from "./routes/jogador.js"
-import timeEmPartidaRoutes from "./routes/timeEmPartida.js"
 import timeRoutes from "./routes/time.js"
 
 const app = express()
@@ -31,7 +30,6 @@ app.use("/usuario", usuarioRoutes)
 app.use("/partida", auth, partidaRoutes)
 app.use("/jogador", auth, jogadorRoutes)
 app.use("/time", auth, timeRoutes)
-app.use("/timeEmPartida", auth, timeEmPartidaRoutes)
 app.use("/", appRoutes)
 
 // catch 404 and forward to error handler

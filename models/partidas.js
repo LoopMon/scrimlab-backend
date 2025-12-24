@@ -15,12 +15,15 @@ const schema = new Schema({
     {
       type: Schema.Types.ObjectId,
       ref: "TimeEmPartida",
-      validate: [
-        (val) => val.length === 2,
-        "A partida deve conter exatamente 2 times",
-      ],
     },
   ],
 })
+
+schema
+  .path("times")
+  .validate(
+    (val) => val.length === 2,
+    "A partida deve conter exatamente 2 times"
+  )
 
 export default mongoose.model("Partida", schema)
